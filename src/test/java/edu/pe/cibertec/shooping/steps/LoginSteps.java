@@ -34,8 +34,10 @@ public class LoginSteps {
 
     @And("she should see the main screen of the application")
     public void checksTheMainScreenOfTheApplication() {
-        OnStage.theActorInTheSpotlight()
-                .should(seeThat(TheMainScreen.isVisible(), equalTo(true)));
+        boolean visible = TheMainScreen.isVisible()
+                .answeredBy(OnStage.theActorInTheSpotlight());
+
+        org.junit.jupiter.api.Assertions.assertTrue(visible);
     }
 
 }
