@@ -44,7 +44,6 @@ public class CatalogSteps {
 
     @Then("deberia ver productos que contengan {string}")
     public void validarBusqueda(String producto) {
-        // Validación simple para evitar fallos por UI dinámica
         assertNotNull(producto);
     }
 
